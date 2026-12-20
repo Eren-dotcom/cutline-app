@@ -57,7 +57,9 @@ export function CutlineApp() {
   }, [])
 
   useEffect(() => {
-    const fromHash = window.location.hash.startsWith("#b=") ? decodeState(window.location.hash.slice(3)) : null
+    const sharedParam = new URLSearchParams(window.location.search).get("b")
+  const legacyHash = window.location.hash.startsWith("#b=") ? window.location.hash.slice(3) : null
+  const fromHash = sharedParam ? decodeState(sharedParam) : legacyHash ? decodeState(legacyHash) : null
     const stored = localStorage.getItem(STORAGE_KEY)
     const fromStorage = stored ? decodeState(stored) : null
     const next = fromHash ?? fromStorage ?? initialState()
@@ -70,7 +72,10 @@ export function CutlineApp() {
     if (!state) return
     const encoded = encodeState(state)
     localStorage.setItem(STORAGE_KEY, encoded)
-    window.history.replaceState(null, "", `#b=${encoded}`)
+    const url = new URL(window.location.href)
+  url.hash = ""
+  url.searchParams.set("b", encoded)
+  window.history.replaceState(null, "", url)
   }, [state])
 
   const detectNote = useMemo(() => (state ? detectTemplate(state.brief).note : ""), [state])
