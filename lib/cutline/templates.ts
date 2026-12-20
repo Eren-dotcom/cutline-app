@@ -24,7 +24,7 @@ const HACKATHON_TASKS: TaskDef[] = [
   { id: "demo", name: "Demo script + README", effort: 1, cost: 0, risk: 1, must: true, note: "Judges only see what you show" },
   { id: "countdown", name: "Deadline countdown + flight strip", effort: 0.5, cost: 0, risk: 1, note: "Clock drift across time zones" },
   { id: "monid", name: "Monid live price floor", effort: 1.5, cost: 5, risk: 4, note: "Third-party API, needs a funded key" },
-  { id: "share", name: "Share board via URL hash", effort: 0.5, cost: 0, risk: 1, note: "Hash size grows with pins" },
+  { id: "share", name: "Share board via URL", effort: 0.5, cost: 0, risk: 1, note: "Link length grows with pins" },
   { id: "trip", name: "Weekend trip template + weather", effort: 1, cost: 0, risk: 3, note: "Open-Meteo availability during demo" },
   { id: "mobile", name: "Mobile layout pass", effort: 1.5, cost: 0, risk: 2, note: "Dense tables on small screens" },
   { id: "custom", name: "Free-form brief parsing", effort: 2, cost: 0, risk: 4, note: "Keyword detection can misfire live" },
