@@ -1,5 +1,7 @@
 # CutLine — Mission Control, Not Chat
 
+
+
 Paste a brief, get a generated interactive OpenUI board instead of a chat reply. Built for the OpenUI **Burn The Chat** buildathon.
 
 ## How it works
@@ -30,3 +32,4 @@ State persists to `localStorage` and the URL hash, so **Share board** copies a l
 pnpm install
 pnpm dev
 ```
+**Live:** https://cutline-app-one.vercel.app/
